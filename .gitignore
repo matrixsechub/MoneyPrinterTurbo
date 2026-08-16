@@ -27,6 +27,9 @@ node_modules
 
 venv/
 .venv
+integration/.env
+integration/workers/api-proxy/node_modules/
+integration/workers/api-proxy/.wrangler/
 
 # Debug and test files
 CLAUDE.md
