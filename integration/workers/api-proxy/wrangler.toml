@@ -1,0 +1,9 @@
+{
+  "name": "mpt-api-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": false,
+  "vars": {
+    "ALLOWED_ORIGINS": "*"
+  }
+}

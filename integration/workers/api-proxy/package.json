@@ -1,0 +1,21 @@
+{
+  "name": "mpt-api-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Workers (Hono) bearer-auth proxy for MoneyPrinterTurbo API",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "echo 'Deploy blocked: operator approval required' && exit 1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test ../../../../test/integration/workers-proxy.test.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.7.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250224.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^3.114.1"
+  }
+}
