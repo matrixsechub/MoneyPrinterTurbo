@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-label="Pearl OS outro">
+  <rect width="1080" height="1920" fill="#0b0b0b"/>
+  <circle cx="540" cy="820" r="120" fill="none" stroke="#f5c451" stroke-width="6"/>
+  <circle cx="540" cy="820" r="48" fill="#f5c451"/>
+  <text x="540" y="1040" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700" fill="#f5c451">Pearl OS</text>
+  <text x="540" y="1120" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="36" fill="#ffe6a3">Operator-grade intelligence</text>
+  <text x="540" y="1700" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" fill="#3cf2ff">mshops.net</text>
+</svg>

@@ -1,0 +1,44 @@
+{
+  "name": "pearl_os",
+  "version": "1.0.0",
+  "description": "Pearl OS branded short-video preset for MoneyPrinterTurbo (gold subs, Inter, branded outro).",
+  "brand": {
+    "product": "Pearl OS",
+    "accent_gold": "#f5c451",
+    "accent_gold_soft": "#ffe6a3",
+    "ink": "#0b0b0b",
+    "cyan": "#3cf2ff"
+  },
+  "video_params": {
+    "video_aspect": "9:16",
+    "video_concat_mode": "random",
+    "video_clip_duration": 5,
+    "video_count": 1,
+    "video_source": "pexels",
+    "video_language": "en",
+    "voice_name": "en-US-EmmaMultilingualNeural",
+    "voice_rate": 1.0,
+    "voice_volume": 1.0,
+    "bgm_type": "random",
+    "bgm_volume": 0.18,
+    "subtitle_enabled": true,
+    "subtitle_position": "bottom",
+    "font_name": "Inter-SemiBold.ttf",
+    "font_size": 58,
+    "text_fore_color": "#f5c451",
+    "text_background_color": "#0b0b0b",
+    "rounded_subtitle_background": true,
+    "stroke_color": "#0b0b0b",
+    "stroke_width": 1.2,
+    "paragraph_number": 1
+  },
+  "outro": {
+    "enabled": true,
+    "brand": "Pearl OS",
+    "tagline": "Operator-grade intelligence",
+    "background_color": "#0b0b0b",
+    "accent_color": "#f5c451",
+    "duration_seconds": 2.5,
+    "asset": "assets/pearl_os_outro.svg"
+  }
+}

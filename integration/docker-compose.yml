@@ -1,0 +1,70 @@
+# MoneyPrinterTurbo integration stack (API + Web UI + n8n bridge)
+# Additive to the root docker-compose.yml. No secrets are baked in — copy
+# integration/.env.example to integration/.env and fill values locally.
+
+x-common-volumes: &common-volumes
+  - ../:/MoneyPrinterTurbo
+
+services:
+  webui:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: moneyprinterturbo-webui
+    ports:
+      - "127.0.0.1:8501:8501"
+    command:
+      [
+        "streamlit",
+        "run",
+        "./webui/Main.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+        "--browser.serverAddress=127.0.0.1",
+        "--server.enableCORS=True",
+        "--browser.gatherUsageStats=False",
+        "--client.toolbarMode=minimal",
+        "--logger.hideWelcomeMessage=True",
+        "--server.showEmailPrompt=False",
+      ]
+    volumes: *common-volumes
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: moneyprinterturbo-api
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: ["python3", "main.py"]
+    volumes: *common-volumes
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  n8n-bridge:
+    image: python:3.11-slim
+    container_name: moneyprinterturbo-n8n-bridge
+    working_dir: /app
+    command:
+      [
+        "bash",
+        "-lc",
+        "pip install --no-cache-dir -r /app/integration/n8n_bridge/requirements.txt && uvicorn integration.n8n_bridge.main:app --host 0.0.0.0 --port 8090",
+      ]
+    volumes:
+      - ../:/app
+    ports:
+      - "127.0.0.1:8090:8090"
+    environment:
+      MPT_API_BASE: http://api:8080
+      PEARL_OS_PRESET_PATH: /app/integration/presets/pearl_os.json
+      N8N_BRIDGE_SHARED_SECRET: ${N8N_BRIDGE_SHARED_SECRET:-}
+    depends_on:
+      - api
+    restart: unless-stopped
